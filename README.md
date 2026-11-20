@@ -1,53 +1,53 @@
 # SoulKeys
 
-SoulKeys ajoute des raccourcis clavier pour les sorts mémorisés et les objets rapides dans **Dark Souls II: Scholar of the First Sin** sur Windows x64.
+SoulKeys adds keyboard shortcuts for memorized spells and quick items in **Dark Souls II: Scholar of the First Sin** on Windows x64.
 
 ## Installation
 
-Choisis l’archive correspondant au chargeur déjà installé. Les noms ci-dessous correspondent à la version 1.0.0. Les ZIP sont à télécharger depuis [Releases](../../releases) ou à générer avec les commandes de compilation.
+Choose the archive for the loader you have installed. Download the version 1.0.0 ZIPs from [Releases](../../releases) or build them using the commands below.
 
-| Chargeur | Archive | Module installé |
+| Loader | Archive | Installed module |
 | --- | --- | --- |
 | Lazy Loader | `SoulKeys-1.0.0-lazy-loader.zip` | `dllMods/SoulKeys.dll` |
 | ASI Loader x64 | `SoulKeys-1.0.0-asi-loader.zip` | `scripts/SoulKeys.asi` |
 
-Jeu fermé, extrais une seule archive dans le dossier `Game`, à côté de `DarkSoulsII.exe`. Chaque archive contient le module, son fichier `SoulKeys.ini` et sa licence. Le chargeur s’installe séparément.
+Close the game and extract one archive into the `Game` folder next to `DarkSoulsII.exe`. Each archive contains the module, its `SoulKeys.ini` file, and its license. Install the loader separately.
 
-- **Mise à jour** – remplace le module et conserve ton `SoulKeys.ini`.
-- **Migration depuis Item and Spell Hotkeys** – retire `ItemSpellHotkeysSotFS.dll` ou `ItemSpellHotkeysSotFS.asi` et renomme ton ancien INI en `SoulKeys.ini` pour conserver tes réglages.
-- **Désinstallation** – retire les fichiers `SoulKeys.*` du dossier `dllMods` ou `scripts`.
+- **Updating** — Replace the module and keep your `SoulKeys.ini`.
+- **Migrating from Item and Spell Hotkeys** — Remove `ItemSpellHotkeysSotFS.dll` or `ItemSpellHotkeysSotFS.asi` and rename your old INI file to `SoulKeys.ini` to keep your settings.
+- **Uninstalling** — Remove the `SoulKeys.*` files from `dllMods` or `scripts`.
 
-## Raccourcis
+## Shortcuts
 
-| Touches par défaut | Sélection |
+| Default keys | Selection |
 | --- | --- |
-| Rangée du haut `1 2 3 4 5 6 7 8 9 0` | Sorts distincts, dans leur ordre de mémorisation. Les doublons et les emplacements vides sont sautés. |
-| Pavé numérique `1 2 3 4 5 6 7 8 9 0` | Cases d’objets 1 à 10. Une case vide est ignorée et garde son numéro. |
+| Number row `1 2 3 4 5 6 7 8 9 0` | Distinct spells in attunement order. Duplicate spells and empty slots are skipped. |
+| Numpad `1 2 3 4 5 6 7 8 9 0` | Quick item slots 1–10. Empty slots keep their assigned numbers and do nothing. |
 
-Les chiffres utilisent leurs positions physiques, y compris sur AZERTY. L’état de Verr Num et de Verr Maj ne change pas les raccourcis. Les touches personnalisées par lettre suivent la disposition active.
+The number keys use their physical positions, including on AZERTY keyboards. The shortcuts work with Num Lock and Caps Lock on or off. Custom letter bindings follow the active keyboard layout.
 
-- Un appui sélectionne. Un deuxième appui sur la même touche dans les **280 ms** utilise le choix. Pour les actions qui le permettent, maintiens le second appui pour prolonger l’usage.
-- Pour lancer un sort, SoulKeys utilise si possible l’outil compatible déjà actif. Si un changement est nécessaire, le jeu l’anime, puis rétablit l’arme et la prise d’origine à la fin de la série.
-- Pendant une action, le dernier choix en attente s’affiche dans le HUD. Le jeu l’applique après sa récupération. La commande normale d’objet ou d’incantation peut aussi confirmer ce choix. Une incantation confirmée ainsi conserve la main et le geste utilisés.
-- Un changement manuel d’arme ou de prise prend la priorité. Les raccourcis s’ajoutent aux affectations existantes du jeu.
+- Press a shortcut once to select a spell or item. Press the same key again within **280 ms** to cast the spell or use the item. For actions that support holding, keep the key down on the second press.
+- For casting, SoulKeys uses an active compatible casting tool whenever possible. If a switch is needed, it plays the game's weapon switch animation and restores the original weapon and grip after the sequence ends.
+- During an action, the HUD previews the most recent queued selection. SoulKeys applies it after the current action recovers. The standard item-use or cast input can also confirm the selection. Spells confirmed this way use the hand and casting motion of the input you pressed.
+- Manual weapon and grip changes take priority. The shortcuts work alongside the game's existing bindings.
 
 ## Configuration
 
-Modifie `SoulKeys.ini` à côté du module, puis relance le jeu. Les sections `[NumberRow]` et `[Numpad]` se règlent indépendamment.
+Edit `SoulKeys.ini` next to the module, then restart the game. The `[NumberRow]` and `[Numpad]` sections can be configured independently.
 
-| Réglage | Défaut | Effet |
+| Setting | Default | Effect |
 | --- | --- | --- |
-| `Enabled` | `true` | Active SoulKeys. |
-| `DoubleTapWindowMs` | `280` | Délai du double appui, en millisecondes. `0` désactive l’usage au double appui. |
-| `Target` | `spells` / `items` | Choisit les sorts, les objets ou désactive le groupe avec `off`. |
-| `UseOnSinglePress` | `false` | Utilise le choix dès le premier appui. Pour prolonger l’action, maintiens ce même appui. |
-| `RestorePreviousSelection` | `true` | Rétablit la sélection d’avant le premier appui d’un usage ou d’une série. Un changement manuel de sélection prend la priorité pour le type concerné. |
+| `Enabled` | `true` | Enables SoulKeys. |
+| `DoubleTapWindowMs` | `280` | Double-tap window in milliseconds. Set it to `0` to disable double-tap use. |
+| `Target` | `spells` / `items` | Selects spells or items. Use `off` to disable the key group. |
+| `UseOnSinglePress` | `false` | Uses the selection on the first press when enabled. Hold that press to sustain the action. |
+| `RestorePreviousSelection` | `true` | Restores the selection from before the first press of an action or sequence. A manual selection takes priority for the affected type. |
 
-Le choix de la main, les délais, le décalage des cases et les touches personnalisées sont décrits dans les [réglages avancés](docs/advanced-settings.ini). Les erreurs de configuration et de compatibilité sont consignées dans `SoulKeys.log`.
+See the [advanced settings](docs/advanced-settings.ini) for casting hand preference, timeouts, starting slots, and custom bindings. Configuration and compatibility errors are logged to `SoulKeys.log`.
 
-## Compilation
+## Building
 
-Il faut Windows x64, MSVC avec les outils C++ x64 et le SDK Windows, CMake 3.21 ou plus récent, et PowerShell 7 pour générer les ZIP.
+You need Windows x64, MSVC with the x64 C++ tools and Windows SDK, and CMake 3.21 or later. Creating the ZIPs also requires PowerShell 7.
 
 ```powershell
 cmake -S . -B build -A x64
@@ -56,12 +56,16 @@ ctest --test-dir build -C Release --output-on-failure
 pwsh -File tools/package-release.ps1
 ```
 
-Les modules sont générés dans `build/Release/` et les ZIP dans `dist/`. Pour tester aussi les signatures sur une copie locale de `DarkSoulsII.exe`, voir [Validation](docs/validation.md). Les [notes d’intégration](docs/native-layout.md) décrivent les points d’entrée et les structures utilisés.
+The modules go in `build/Release/` and the ZIPs in `dist/`. See [Validation](docs/validation.md) to check signatures against a local copy of `DarkSoulsII.exe`. The [native integration notes](docs/native-layout.md) describe the entry points and data structures.
 
-Les essais en partie documentés concernent Lazy Loader. Le chargement ASI est couvert par les tests automatisés. Le comportement en jeu avec ASI, la mise à jour clavier et la compatibilité réseau restent à vérifier.
+The documented in-game tests used Lazy Loader. Automated tests cover ASI loading. In-game ASI behavior, the keyboard update, and multiplayer compatibility still need testing.
 
-## Licence et crédits
+## License and credits
 
-SoulKeys est distribué sous licence MIT. Les notices de MinHook et de son désassembleur HDE sont incluses dans la [licence distribuée](LICENSE.txt). Les sources de [MinHook](https://github.com/TsudaKageyu/minhook) sont fournies avec leur [licence](third_party/minhook/LICENSE.txt).
+SoulKeys is released under the MIT license. The [distribution license](LICENSE.txt) includes the notices for MinHook and its HDE disassembler. The repository includes the source of [MinHook][minhook] and its [license](third_party/minhook/LICENSE.txt).
 
-Les travaux de [DS2S META](https://github.com/pseudostripy/DS2S-META) et de la [table DS2 SotFS de Boblord](https://github.com/boblord14/Dark-Souls-2-SotFS-CT-Bob-Edition) ont servi de références pour l’analyse.
+[DS2S META][ds2s-meta] and [Boblord's DS2 SotFS cheat table][boblord-table] served as references during research.
+
+[minhook]: https://github.com/TsudaKageyu/minhook
+[ds2s-meta]: https://github.com/pseudostripy/DS2S-META
+[boblord-table]: https://github.com/boblord14/Dark-Souls-2-SotFS-CT-Bob-Edition
