@@ -1,0 +1,8 @@
+/build/
+/dist/
+/research/
+/backups/
+/.vs/
+/out/
+/CMakeUserPresets.json
+*.log
